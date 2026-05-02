@@ -1,0 +1,264 @@
+:root {
+  --bg-main: #0f1115;
+  --bg-surface: #161a20;
+  --bg-card: #1d222b;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b5bcc6;
+
+  --accent: #4da3ff;
+  --accent-glow: rgba(77, 163, 255, 0.45);
+
+  --success: #3ddc97;
+  --warning: #ffb020;
+  --danger: #ff6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: radial-gradient(circle at top, #181c24, var(--bg-main));
+  color: var(--text-primary);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+/* navigation */
+nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.2rem 2.5rem;
+  background: rgba(22, 26, 32, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid black;
+}
+
+nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--text-primary);
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+nav a.active {
+  color: var(--accent);
+}
+
+
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.4rem;
+  background: linear-gradient(90deg, #79b7ff, #4da3ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  margin-top: 2.5rem;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+
+input {
+  background: var(--bg-surface);
+  border: 1px solid black;
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  color: var(--text-primary);
+  width: 280px;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 0.75rem;
+}
+
+li a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+li a:hover {
+  text-decoration: underline;
+}
+
+
+/* certifates */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Certificate Card */
+.cert-card {
+  background: var(--bg-card);
+  padding: 1.4rem;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  transition: transform 0.25s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-6px);
+}
+
+.cert-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+}
+
+.cert-expiry {
+  font-weight: 600;
+}
+
+.cert-days {
+  display: block;
+  margin-top: 0.25rem;
+  color: gray;
+}
+
+/* Certificate Images */
+.cert-image-wrapper {
+  margin-top: 0.75rem;
+}
+
+.cert-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cert-image-placeholder {
+  height: 160px;
+  background: var(--bg-surface);
+  color: #8d96a6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+/* Certificate Status Colors */
+.cert-card[data-status="green"] {
+  border-color: var(--success);
+}
+.cert-card[data-status="orange"] {
+  border-color: var(--warning);
+}
+.cert-card[data-status="red"] {
+  border-color: var(--danger);
+}
+
+.cert-card[data-status="green"] .cert-expiry {
+  color: var(--success);
+}
+.cert-card[data-status="orange"] .cert-expiry {
+  color: var(--warning);
+}
+.cert-card[data-status="red"] .cert-expiry {
+  color: var(--danger);
+}
+
+
+/* dashboard layout */
+.dash-layout {
+  display: flex;
+}
+
+.dash-nav {
+  margin-right: 2rem;
+  background: linear-gradient(180deg, var(--bg-card), #151922);
+  padding: 1.8rem;
+  border-radius: 18px;
+  border: 1px solid black;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.dash-nav a {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.dash-nav a:hover {
+  color: var(--text-primary);
+}
+
+
+section {
+  padding-left: 2rem;
+}
+
+
+/* buttons */
+button {
+  background-color: var(--accent);
+  color: #000;
+  border: none;
+  padding: 0.7rem 1.3rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
