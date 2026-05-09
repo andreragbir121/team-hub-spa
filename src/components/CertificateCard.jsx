@@ -20,9 +20,9 @@ export default function CertificateCard({ cert }) {
       </small>
 
       <div className="cert-image-wrapper">
-        {cert.imageUrl ? (
+        {cert.image_url ? (
           <img
-            src={cert.imageUrl}
+            src={cert.image_url}
             alt={cert.name}
             className="cert-image"
           />

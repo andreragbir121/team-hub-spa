@@ -1,17 +1,49 @@
+console.log(
+  "SUPABASE URL:",
+  import.meta.env.VITE_SUPABASE_URL
+);
+
 import { Link, useSearchParams } from "react-router-dom";
-import { TEAM } from "../data/team";
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
 
 export default function Team() {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") || "";
 
-  const filteredTeam = TEAM.filter(member =>
-    member.name.toLowerCase().includes(query.toLowerCase())
-  );
+  const [members, setMembers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchMembers() {
+      const { data, error } = await supabase
+        .from("members")
+        .select("*")
+        .order("name");
+
+      if (error) {
+        setError(error.message);
+      } else {
+        setMembers(data);
+      }
+
+      setLoading(false);
+    }
+
+    fetchMembers();
+  }, []);
 
   function handleSearch(e) {
     setSearchParams({ q: e.target.value });
   }
+
+  const filteredTeam = members.filter(member =>
+    member.name.toLowerCase().includes(query.toLowerCase())
+  );
+
+  if (loading) return <p>Loading team...</p>;
+  if (error) return <p>Error: {error}</p>;
 
   return (
     <div>

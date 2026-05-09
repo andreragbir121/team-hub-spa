@@ -262,3 +262,40 @@ button {
 button:hover {
   filter: brightness(1.1);
 }
+
+.add-member-form {
+  margin-top: 1.5rem;
+  max-width: 1000px;
+}
+
+/* Top row: Name / Role / Department */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Inputs + textarea */
+.add-member-form input,
+.add-member-form textarea {
+  background: #1f2630;
+  border: 1px solid #3a4150;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.add-member-form textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* Button alignment */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
